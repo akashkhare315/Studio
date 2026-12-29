@@ -1,6 +1,8 @@
 x-app: &app
   build: .
   env_file: .env
+  environment:
+    DATABASE_URL: postgresql://app:${APP_DB_PASSWORD}@db:5432/studio
   depends_on:
     db: {condition: service_healthy}
     redis: {condition: service_started}
@@ -20,7 +22,7 @@ services:
   db:
     image: postgres:16-alpine
     env_file: .env
-    volumes: ["./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro"]
+    volumes: ["./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro", "./db-user.sql:/docker-entrypoint-initdb.d/zz-db-user.sql:ro"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 3s
@@ -39,3 +41,5 @@ services:
     volumes:
       - ./monitoring/ds:/etc/grafana/provisioning/datasources:ro
       - ./monitoring/dash:/etc/grafana/provisioning/dashboards:ro
+
+

@@ -5,7 +5,7 @@ Owner: intern.
 |---|---|---|---|---|---|---|
 | F1 | Medium | API | No rate limit | 30 of 30 returned 200 | 20/min per user | Fixed: 20x200, 10x429 |
 | F2 | High | Tokens | Placeholder tokens allow impersonation | .env.example | Strong tokens | Open |
-| F3 | High | Database | App connects as database owner | docker-compose.yml | Least-privilege user | Open |
+| F3 | High | Database | App connects as database owner | docker-compose.yml | Least-privilege user | Fixed: runs as app, DELETE denied |
 | F4 | Medium | API | Wrong tokens are not rate limited | Code review | Limit by IP | Open |
 | F5 | Medium | API | /docs and /metrics public, no TLS | Code review | Restrict, add TLS | Open |
 | F6 | Medium | Reliability | One worker, long queue | 49 queued | 10 workers | Fixed: all jobs done |
