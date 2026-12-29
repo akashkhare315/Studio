@@ -12,3 +12,7 @@ groups:
       - alert: JobsFailing
         expr: delta(studio_jobs{status="failed"}[5m]) > 0
         annotations: {action: "Check worker logs by job_id and confirm credits were released."}
+      - alert: RepeatedAuthFailures
+        expr: sum(increase(http_requests_total{status="401"}[5m])) > 10
+      - alert: AbnormalRequestVolume
+        expr: sum(increase(http_requests_total{status="429"}[5m])) > 5
