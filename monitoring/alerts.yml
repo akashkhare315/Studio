@@ -1,0 +1,14 @@
+groups:
+  - name: studio
+    rules:
+      - alert: NoGenerateRequests
+        expr: sum(increase(http_requests_total{path="/api/generate",status="202"}[3m])) == 0
+        for: 1m
+        annotations: {action: "Check the latest frontend deploy and its API URL. Roll back if broken."}
+      - alert: WorkerDown
+        expr: studio_workers == 0 or up{job="api"} == 0
+        for: 1m
+        annotations: {action: "Run docker compose ps and check worker and api logs."}
+      - alert: JobsFailing
+        expr: delta(studio_jobs{status="failed"}[5m]) > 0
+        annotations: {action: "Check worker logs by job_id and confirm credits were released."}
