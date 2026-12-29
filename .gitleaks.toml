@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholder tokens in examples"
+regexTarget = "line"
+regexes = ['''Bearer change-me-''']
