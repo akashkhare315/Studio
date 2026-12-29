@@ -1,0 +1,27 @@
+x-app: &app
+  build: .
+  env_file: .env
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_started}
+  restart: unless-stopped
+services:
+  api:
+    <<: *app
+    ports: ["8000:8000"]
+  worker:
+    <<: *app
+    command: sh -c 'rq worker --with-scheduler --url "$$REDIS_URL"'
+  reconciler:
+    <<: *app
+    command: python -m app.reconcile
+  redis:
+    image: redis:7-alpine
+  db:
+    image: postgres:16-alpine
+    env_file: .env
+    volumes: ["./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      retries: 20
