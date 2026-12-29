@@ -1,0 +1,17 @@
+name: security
+on: [push, pull_request]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret scan (blocks)
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest git /repo --redact
+      - name: Dependency scan (blocks)
+        run: pip install pip-audit && pip-audit -r requirements.txt -s osv
+      - name: Image scan (warning only)
+        run: |
+          docker build -t studio .
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL studio

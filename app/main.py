@@ -16,6 +16,12 @@ def user_from(auth):
     user = TOKENS.get(auth.removeprefix("Bearer "))
     if not user:
         raise HTTPException(401, "invalid token")
+    key = f"rate:{user}"
+    count = queue.connection.incr(key)
+    if count == 1:
+        queue.connection.expire(key, 60)
+    if count > 20:
+        raise HTTPException(429, "too many requests")
     return user
 
 @app.post("/api/generate", status_code=202)
@@ -48,3 +54,4 @@ def status(job_id: uuid.UUID, authorization: str = Header("")):
     if not row:
         raise HTTPException(404, "not found")
     return {"job_id": str(job_id), "status": row[0]}
+
