@@ -10,7 +10,7 @@ x-app: &app
 services:
   api:
     <<: *app
-    ports: ["8000:8000"]
+    ports: ["127.0.0.1:8000:8000"]
   worker:
     <<: *app
     command: sh -c 'rq worker --with-scheduler --url "$$REDIS_URL"'
@@ -42,4 +42,11 @@ services:
       - ./monitoring/ds:/etc/grafana/provisioning/datasources:ro
       - ./monitoring/dash:/etc/grafana/provisioning/dashboards:ro
 
+
+
+  edge:
+    image: nginx:1.28-alpine
+    ports: ["127.0.0.1:8080:80"]
+    volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    depends_on: [api]
 

@@ -11,4 +11,4 @@ flowchart LR
   P[Prometheus] --> A
   G[Grafana] --> P
 ```
-Planned, not built: WAF, bot challenge, TLS.
+Nginx edge on port 8080 limits requests per IP, blocks some bot names and hides docs and metrics. A faked browser name bypasses the bot rule. Port 8000 is open on the laptop only. No full WAF, bot challenge or TLS.
