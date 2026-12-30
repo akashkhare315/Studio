@@ -15,3 +15,5 @@ jobs:
         run: |
           docker build -t studio .
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL studio
+      - name: Critical image findings (blocks)
+        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity CRITICAL --ignore-unfixed --exit-code 1 studio
