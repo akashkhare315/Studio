@@ -11,6 +11,9 @@ services:
   api:
     <<: *app
     ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
   worker:
     <<: *app
     command: sh -c 'rq worker --with-scheduler --url "$$REDIS_URL"'
@@ -19,6 +22,9 @@ services:
     command: python -m app.reconcile
   redis:
     image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
   db:
     image: postgres:16-alpine
     env_file: .env
@@ -49,4 +55,5 @@ services:
     ports: ["127.0.0.1:8080:80"]
     volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
     depends_on: [api]
+
 

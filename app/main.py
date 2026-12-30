@@ -39,7 +39,7 @@ def create(authorization: str = Header(""), idempotency_key: str = Header(...)):
         if not ok:
             raise HTTPException(402, "not enough credits")  # rolls back the job too
     try:
-        queue.enqueue(generate, job_id, retry=Retry(max=3, interval=[10, 30, 60]), job_timeout=180)
+        queue.enqueue(generate, job_id, job_id=job_id, retry=Retry(max=3, interval=[10, 30, 60]), job_timeout=180)
     except Exception:
         finish(job_id, False)
         raise HTTPException(503, "queue unavailable")
@@ -58,3 +58,4 @@ def status(job_id: uuid.UUID, authorization: str = Header("")):
 
 from app import health
 health.setup(app, queue)
+
