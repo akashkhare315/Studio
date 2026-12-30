@@ -19,6 +19,7 @@ All jobs done. Second run finished in about 11 minutes (approximate upper figure
 ## Limitations
 API response times were not recorded for the second run.
 The first batch was not allowed to finish on 1 worker.
-The reconciler can still fail jobs waiting longer than 2 hours.
+Later change: the reconciler now releases only jobs no longer active in the queue, so waiting jobs are not failed by age.
 
 Run with: docker compose up -d --scale worker=10
+
