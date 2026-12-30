@@ -1,0 +1,13 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up -d --build api worker
+      - run: curl -f --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8000/health
+      - run: python -m unittest discover -s tests -v
+      - if: failure()
+        run: docker compose logs

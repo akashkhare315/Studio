@@ -55,3 +55,6 @@ def status(job_id: uuid.UUID, authorization: str = Header("")):
         raise HTTPException(404, "not found")
     return {"job_id": str(job_id), "status": row[0]}
 
+
+from app import health
+health.setup(app, queue)
