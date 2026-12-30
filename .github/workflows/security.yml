@@ -11,9 +11,10 @@ jobs:
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest git /repo --redact
       - name: Dependency scan (blocks)
         run: pip install pip-audit && pip-audit -r requirements.txt -s osv
-      - name: Image scan (warning only)
+      - name: Full image report (warning only)
         run: |
           docker build -t studio .
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL studio
-      - name: Critical image findings (blocks)
-        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity CRITICAL --ignore-unfixed --exit-code 1 studio
+      - name: Fixable HIGH and CRITICAL image findings (blocks)
+        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 studio
+

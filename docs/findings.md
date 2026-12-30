@@ -11,7 +11,8 @@ Owner: intern.
 | F6 | Medium | Reliability | One worker, long queue | 49 queued | 10 workers | Fixed: all jobs done |
 | F7 | Medium | Monitoring | Stopped worker still counted | Metric stayed 1 | Fixed count and TTL | Alert reached PENDING |
 
-Dependency scan: no known vulnerabilities. Image scan: no fixable critical findings; CI blocks on these.
+Dependency scan: no known vulnerabilities. Image scan: no fixable HIGH or CRITICAL findings; CI blocks on these. Unfixed ones only warn.
+
 
 
 
